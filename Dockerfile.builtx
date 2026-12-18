@@ -11,7 +11,7 @@ RUN mkdir -p /usr/src && cd /usr/src \
     && git submodule update --init \
     && autoreconf -fi \
     && LDFLAGS="-static" \
-       ./configure --with-oniguruma=builtin --prefix=/usr/local \
+       ./configure --with-oniguruma=builtin --prefix=/usr/local --enable-all-static \
     && make -j$(nproc) \
     && make install DESTDIR=/output
 
@@ -38,6 +38,7 @@ RUN mkdir -p /usr/src && cd /usr/src \
            --build=$(gcc -dumpmachine) \
            --host=aarch64-linux-gnu \
            --with-oniguruma=builtin \
+           --enable-all-static \
            --prefix=/usr/local \
     && make -j$(nproc) \
     && make install DESTDIR=/output
@@ -71,6 +72,7 @@ RUN mkdir -p /usr/src && cd /usr/src \
            --build=$(gcc -dumpmachine) \
            --host=arm-linux-gnueabihf \
            --with-oniguruma=builtin \
+           --enable-all-static \
            --prefix=/usr/local \
     && make -j$(nproc) \
     && make install DESTDIR=/output
