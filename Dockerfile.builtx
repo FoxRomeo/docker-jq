@@ -35,6 +35,7 @@ RUN mkdir -p /usr/src && cd /usr/src \
        RANLIB=aarch64-linux-gnu-ranlib \
        LDFLAGS="-static" \
        ./configure \
+           --build=$(gcc -dumpmachine) \
            --host=aarch64-linux-gnu \
            --with-oniguruma=builtin \
            --prefix=/usr/local \
@@ -67,6 +68,7 @@ RUN mkdir -p /usr/src && cd /usr/src \
        CFLAGS="-march=armv6 -mfpu=vfp -mfloat-abi=hard -marm" \
        LDFLAGS="-static" \
        ./configure \
+           --build=$(gcc -dumpmachine) \
            --host=arm-linux-gnueabihf \
            --with-oniguruma=builtin \
            --prefix=/usr/local \
@@ -85,7 +87,7 @@ COPY --from=build-amd64 /output/usr/local/bin/jq /jq-amd64
 COPY --from=build-arm64 /output/usr/local/bin/jq /jq-arm64
 COPY --from=build-armv6 /output/usr/local/bin/jq /jq-armv6
 
-RUN mkdir /usr/local/bin ; \
+RUN mkdir -p /usr/local/bin && \
     case "${TARGETARCH}/${TARGETVARIANT}" in \
       "amd64/")   cp /jq-amd64 /usr/local/bin/jq ;; \
       "arm64/")   cp /jq-arm64 /usr/local/bin/jq ;; \
